@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CropGuard AI — Project Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #f4f1ec;
+    --bg-warm: #ebe7e0;
+    --card: #ffffff;
+    --card-shadow: 0 2px 24px rgba(60,50,40,0.07);
+    --green-dark: #2d4a3e;
+    --green-mid: #3e6b56;
+    --green-light: #5a9a7a;
+    --green-pale: #eaf3ef;
+    --amber: #b8763a;
+    --amber-pale: #faf0e3;
+    --text: #2c2c2c;
+    --text-mid: #5a5550;
+    --text-muted: #8a8480;
+    --border: #ddd8d2;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .header {
+    background: var(--green-dark);
+    color: #fff;
+    padding: 56px 32px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 70% 80% at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 40%, rgba(255,255,255,0.02) 0%, transparent 70%);
+  }
+  .header > * { position:relative; z-index:1; }
+
+  .header-label {
+    display:inline-block;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-size: 0.73rem;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: rgba(255,255,255,0.7);
+    padding: 5px 18px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height: 1.15;
+    color:#fff;
+  }
+  .header h1 em { font-style:italic; color: rgba(255,255,255,0.75); font-weight:400; }
+  .header-sub {
+    margin-top: 18px;
+    font-size: 0.97rem;
+    color: rgba(255,255,255,0.58);
+    max-width: 640px;
+    margin-left:auto; margin-right:auto;
+    font-weight:300;
+    line-height:1.7;
+  }
+  .header-meta {
+    margin-top: 32px;
+    display: flex; flex-wrap:wrap; gap:24px; justify-content:center;
+  }
+  .header-meta .meta-item {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+  }
+  .header-meta .meta-item strong {
+    display:block;
+    color: rgba(255,255,255,0.75);
+    font-weight:500;
+    text-transform:none;
+    letter-spacing:0;
+    font-size:0.88rem;
+    margin-top:2px;
+  }
+
+  .content { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .sec-header { margin-bottom: 36px; display:flex; align-items:flex-end; gap:20px; }
+  .sec-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 300;
+    color: var(--green-light);
+    line-height:1;
+    opacity: 0.45;
+  }
+  .sec-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--green-dark);
+  }
+  .sec-intro { font-size: 0.94rem; color: var(--text-mid); max-width: 700px; margin-bottom: 8px; }
+
+  /* ABSTRACT */
+  .abstract-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 38px 42px;
+    position:relative;
+  }
+  .abstract-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+    border-radius: 10px 10px 0 0;
+  }
+  .abstract-card p { font-size: 0.96rem; line-height: 1.9; color: var(--text); text-align: justify; }
+  .abstract-card .hl { color: var(--green-mid); font-weight:600; }
+
+  /* MOTIVATION */
+  .motivation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 18px; }
+  .mot-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--card-shadow); padding: 26px 24px; }
+  .mot-card .mot-icon { width:38px; height:38px; background: var(--green-pale); border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom: 14px; }
+  .mot-card h4 { color: var(--green-dark); font-size:0.95rem; font-weight:600; margin-bottom:6px; }
+  .mot-card p { font-size:0.85rem; color: var(--text-mid); }
+
+  /* CONTRIBUTIONS */
+  .contrib-list { list-style:none; }
+  .contrib-list li { display:flex; gap:18px; align-items:flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .contrib-list li:last-child { border-bottom: none; }
+  .contrib-num { background: var(--green-dark); color:#fff; font-weight:600; width:30px; height:30px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family: 'Cormorant Garamond', serif; font-size:1.05rem; }
+  .contrib-list h4 { color: var(--green-dark); font-size:0.96rem; margin-bottom:4px; font-weight:600; }
+  .contrib-list p { font-size:0.87rem; color: var(--text-mid); }
+
+  /* ARCHITECTURE */
+  .arch-flow { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap: 4px; padding: 28px 0; }
+  .arch-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--card-shadow); padding: 16px 20px; text-align:center; min-width:130px; }
+  .arch-box.core { border-color: var(--green-mid); background: var(--green-pale); }
+  .arch-box .ab-icon { font-size:1.3rem; margin-bottom:4px; }
+  .arch-box h5 { color: var(--green-dark); font-size:0.82rem; font-weight:600; }
+  .arch-box p { color: var(--text-muted); font-size:0.72rem; margin-top:2px; line-height:1.4; }
+  .arch-arrow { color: var(--green-light); font-size:1.3rem; }
+
+  /* IO */
+  .io-wrapper { display:grid; grid-template-columns: 1fr 1fr; gap:22px; }
+  @media(max-width:600px){ .io-wrapper { grid-template-columns:1fr; } }
+  .io-card { border-radius: 10px; padding: 26px 24px; border: 1px solid var(--border); }
+  .io-card.input { background: var(--green-pale); border-color: rgba(61,106,86,0.2); }
+  .io-card.output { background: var(--amber-pale); border-color: rgba(184,118,58,0.2); }
+  .io-card h4 { font-size:0.78rem; font-weight:600; color:#fff; text-transform:uppercase; letter-spacing:0.12em; padding: 5px 14px; border-radius: 4px; display:inline-block; margin-bottom:18px; }
+  .input h4 { background: var(--green-mid); }
+  .output h4 { background: var(--amber); }
+  .io-item { display:flex; align-items:flex-start; gap:10px; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .io-item:last-child { border-bottom:none; }
+  .io-item .bullet { width:5px; height:5px; border-radius:50%; margin-top:8px; flex-shrink:0; }
+  .input .bullet { background: var(--green-mid); }
+  .output .bullet { background: var(--amber); }
+  .io-item strong { color: var(--green-dark); font-size:0.88rem; display:block; }
+  .io-item span { color: var(--text-mid); font-size:0.8rem; }
+
+  /* TABLE */
+  .feat-table { width:100%; border-collapse:collapse; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--card-shadow); overflow:hidden; }
+  .feat-table thead { background: var(--green-dark); }
+  .feat-table th { text-align:left; padding:12px 18px; color: rgba(255,255,255,0.75); font-size:0.73rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; }
+  .feat-table td { padding:11px 18px; border-bottom: 1px solid var(--border); font-size:0.86rem; }
+  .feat-table tr:last-child td { border-bottom:none; }
+  .feat-table tr:nth-child(even) td { background: var(--bg-warm); }
+  .feat-table .cat { color: var(--green-mid); font-weight:600; font-size:0.78rem; }
+  .feat-table .name { color: var(--green-dark); font-weight:500; }
+  .feat-table .desc { color: var(--text-mid); }
+  .imp { display:inline-block; padding: 2px 10px; border-radius:3px; font-size:0.75rem; font-weight:600; }
+  .imp.high { background: var(--green-pale); color: var(--green-mid); }
+  .imp.med { background: var(--amber-pale); color: var(--amber); }
+  .imp.low { background: var(--bg-warm); color: var(--text-muted); }
+
+  /* DATASETS */
+  .ds-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap:16px; }
+  .ds-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--card-shadow); padding: 22px 20px; }
+  .ds-card .ds-source { font-size:0.7rem; color: var(--green-mid); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+  .ds-card h5 { color: var(--green-dark); font-size:0.93rem; margin: 6px 0 5px; font-weight:600; }
+  .ds-card p { font-size:0.82rem; color: var(--text-mid); }
+  .ds-card .ds-tags { margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+  .ds-card .ds-tags span { font-size:0.71rem; background: var(--green-pale); color: var(--green-mid); padding: 2px 9px; border-radius:3px; }
+
+  /* SURVEY */
+  .survey-cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media(max-width:600px){ .survey-cols { grid-template-columns:1fr; } }
+  .survey-block { background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--card-shadow); padding: 24px 22px; }
+  .survey-block h4 { color: var(--green-dark); font-size:0.9rem; margin-bottom: 14px; font-weight:600; padding-bottom: 10px; border-bottom: 2px solid var(--green-pale); }
+  .survey-block ul { list-style:none; }
+  .survey-block li { display:flex; gap:10px; align-items:flex-start; padding: 7px 0; font-size:0.85rem; color: var(--text-mid); border-bottom: 1px solid var(--border); }
+  .survey-block li:last-child { border-bottom:none; }
+  .survey-block li::before { content:'›'; color: var(--green-light); font-weight:700; flex-shrink:0; font-size:1.1rem; }
+
+  /* ROADMAP */
+  .phase { display:flex; gap:22px; }
+  .phase-line { display:flex; flex-direction:column; align-items:center; }
+  .phase-dot { width:14px; height:14px; border-radius:50%; background: var(--green-mid); border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--green-mid); flex-shrink:0; }
+  .phase-line .connector { width:2px; flex:1; min-height:42px; background: var(--border); }
+  .phase:last-child .connector { display:none; }
+  .phase-content { padding-bottom:30px; }
+  .phase-content .phase-tag { font-size:0.72rem; color: var(--green-mid); font-weight:600; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; display:inline-block; }
+  .phase-content h4 { color: var(--green-dark); font-size:1rem; margin-bottom:5px; font-weight:600; }
+  .phase-content p { font-size:0.86rem; color: var(--text-mid); }
+
+  footer { background: var(--green-dark); color: rgba(255,255,255,0.5); text-align:center; padding: 40px 24px; font-size: 0.8rem; }
+  footer .footer-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: rgba(255,255,255,0.85); font-weight:500; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Project Proposal · Sustainable Agriculture</div>
+  <h1>CropGuard AI<br><em>Multimodal Early Crop Disease Detection</em></h1>
+  <p class="header-sub">A non-invasive, deep-learning-based framework integrating drone imagery, infrared spectroscopy, and IoT environmental data for pre-symptomatic disease detection and severity forecasting.</p>
+  <div class="header-meta">
+    <div class="meta-item">Domain<strong>Sustainable Agriculture</strong></div>
+    <div class="meta-item">Core Technology<strong>CNN-Transformer Fusion</strong></div>
+    <div class="meta-item">Deployment<strong>Edge-Optimised (Drone)</strong></div>
+    <div class="meta-item">Date<strong>February 2026</strong></div>
+  </div>
+</div>
+
+<div class="content">
+
+<section>
+  <div class="sec-header"><div class="sec-num">1</div><h2>Abstract</h2></div>
+  <div class="abstract-card">
+    <p>Plant diseases contribute to an estimated <span class="hl">USD 220 billion</span> in annual global crop losses, yet a majority of existing detection systems rely on visible-symptom inspection, identifying disease only after significant and often irreversible cellular damage has occurred. This project proposes <span class="hl">CropGuard AI</span>, a multimodal, non-invasive detection and severity-forecasting framework that integrates three complementary data streams: (i) RGB and multispectral drone imagery, (ii) infrared and thermal imaging for canopy-level thermal anomaly detection, and (iii) real-time IoT environmental sensor data comprising temperature, humidity, soil moisture, and leaf wetness duration. These modalities are unified through a <span class="hl">hybrid CNN-Transformer architecture</span> equipped with a learnable cross-modal attention fusion mechanism, enabling the network to adaptively weight each input source based on prevailing field conditions. The system is designed to detect sub-clinical stress signatures up to <span class="hl">7–10 days prior to visible symptom onset</span>. In addition to binary disease classification, the framework produces a continuous <span class="hl">severity score</span> and a <span class="hl">geo-tagged spread-risk heatmap</span>, providing spatially precise intelligence for field-level management decisions. The model is quantised for edge inference and is intended for deployment on UAV-mounted processing units without cloud dependency. Evaluation is planned across established benchmarks including PlantVillage, PlantDoc, and the ICPR 2024 Hyperspectral dataset, targeting a classification accuracy of 92% or above with Grad-CAM-based explainability integrated at inference.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">2</div><h2>Motivation</h2></div>
+  <p class="sec-intro">The following factors establish the rationale for selecting AI-powered non-invasive sensing for early disease detection as the project domain.</p>
+  <div class="motivation-grid">
+    <div class="mot-card">
+      <div class="mot-icon">🌾</div>
+      <h4>Scale of the Problem</h4>
+      <p>Crop diseases result in an estimated 20–40% yield loss annually. Early detection is the most effective intervention for reducing these losses at a global scale.</p>
+    </div>
+    <div class="mot-card">
+      <div class="mot-icon">🔬</div>
+      <h4>Technical Depth</h4>
+      <p>This domain integrates computer vision, spectral analysis, time-series sensor processing, and attention-based deep learning, providing a technically comprehensive project scope.</p>
+    </div>
+    <div class="mot-card">
+      <div class="mot-icon">📄</div>
+      <h4>Research Gap</h4>
+      <p>Existing literature predominantly addresses detection in isolation. The combined integration of severity scoring, spatial spread forecasting, and explainability in a unified pipeline remains largely unexplored.</p>
+    </div>
+    <div class="mot-card">
+      <div class="mot-icon">📂</div>
+      <h4>Dataset Availability</h4>
+      <p>Multiple open-source, well-annotated datasets are available for this domain, eliminating the requirement for proprietary data collection and enabling reproducible evaluation.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">3</div><h2>Novel Contributions</h2></div>
+  <p class="sec-intro">The following contributions differentiate this project from prior work in the field of automated crop disease detection.</p>
+  <ul class="contrib-list">
+    <li>
+      <div class="contrib-num">1</div>
+      <div>
+        <h4>Pre-Symptomatic Detection via Spectral Stress Indices</h4>
+        <p>The system leverages NIR and SWIR reflectance bands to identify chlorophyll degradation and water-stress anomalies prior to any visible discolouration. This enables disease identification in the sub-clinical stage, extending the actionable intervention window by an estimated 7–10 days.</p>
+      </div>
+    </li>
+    <li>
+      <div class="contrib-num">2</div>
+      <div>
+        <h4>Learnable Cross-Modal Attention Fusion</h4>
+        <p>Rather than employing fixed-weight feature concatenation, the proposed architecture includes an adaptive attention module that learns to dynamically adjust the contribution of each modality based on input conditions. This mechanism is expected to improve robustness under variable field environments.</p>
+      </div>
+    </li>
+    <li>
+      <div class="contrib-num">3</div>
+      <div>
+        <h4>Disease Severity Scoring</h4>
+        <p>Beyond binary classification, the system outputs a continuous severity index (0–100), trained using pixel-level segmentation masks to estimate the proportion of affected leaf or canopy area. This provides quantitative information necessary for informed treatment decisions.</p>
+      </div>
+    </li>
+    <li>
+      <div class="contrib-num">4</div>
+      <div>
+        <h4>Geo-Tagged Spread-Risk Heatmap</h4>
+        <p>Using GPS coordinates of sampled zones along with environmental parameters such as wind direction and humidity, the system computes a probabilistic spread-risk map. This spatial output supports field-level prioritisation of monitoring and intervention efforts.</p>
+      </div>
+    </li>
+    <li>
+      <div class="contrib-num">5</div>
+      <div>
+        <h4>Integrated Explainability via Grad-CAM</h4>
+        <p>Grad-CAM attention overlays are generated at inference time to visually indicate the image regions most influential in the classification decision. This is designed to increase interpretability and support adoption in operational agricultural settings.</p>
+      </div>
+    </li>
+    <li>
+      <div class="contrib-num">6</div>
+      <div>
+        <h4>Edge-Optimised Inference Pipeline</h4>
+        <p>The trained model is quantised using TFLite or ONNX and validated for deployment on NVIDIA Jetson-class edge devices. This enables on-board inference during drone flights, removing the dependency on cloud connectivity in remote agricultural environments.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">4</div><h2>System Architecture</h2></div>
+  <p class="sec-intro">The following diagram illustrates the end-to-end data flow from acquisition through to the final output.</p>
+  <div class="arch-flow">
+    <div class="arch-box"><div class="ab-icon">🛩️</div><h5>Data Acquisition</h5><p>Drone RGB, Multispectral, Thermal</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><div class="ab-icon">📡</div><h5>IoT Sensors</h5><p>Temp, Humidity, Soil, Wind</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><div class="ab-icon">⚙️</div><h5>Preprocessing</h5><p>NDVI, EVI, Normalisation, Augmentation</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box core"><div class="ab-icon">🧠</div><h5>CNN-Transformer Core</h5><p>Feature Extraction + Cross-Modal Attention Fusion</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><div class="ab-icon">📊</div><h5>Output Heads</h5><p>Classification, Severity, Heatmap, Grad-CAM</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box"><div class="ab-icon">🗺️</div><h5>Dashboard</h5><p>Geo-map, Alerts, Report</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">5</div><h2>Input and Output Specification</h2></div>
+  <div class="io-wrapper">
+    <div class="io-card input">
+      <h4>Inputs</h4>
+      <div class="io-item"><div class="bullet"></div><div><strong>RGB Leaf / Canopy Images</strong><span>High-resolution photographs captured via drone or smartphone (JPG/PNG, minimum 224×224 pixels)</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>Multispectral / Infrared Imagery</strong><span>NIR, Red-Edge, and SWIR band images captured by a drone-mounted sensor (GeoTIFF format)</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>IoT Environmental Time-Series</strong><span>Continuous readings of temperature, humidity, soil moisture, leaf wetness, CO₂, and light intensity (JSON format)</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>GPS Coordinates</strong><span>Latitude and longitude per image, required for geo-referenced heatmap generation</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>Crop Type</strong><span>Species identifier used to select appropriate spectral baselines and disease profiles</span></div></div>
+    </div>
+    <div class="io-card output">
+      <h4>Outputs</h4>
+      <div class="io-item"><div class="bullet"></div><div><strong>Disease Classification</strong><span>Predicted disease label accompanied by a confidence percentage</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>Severity Score (0–100)</strong><span>Continuous index indicating disease progression, categorised as Mild, Moderate, Severe, or Critical</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>Spread-Risk Heatmap</strong><span>Geo-tagged spatial overlay identifying adjacent zones at elevated risk of disease transmission</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>Grad-CAM Attention Map</strong><span>Visual overlay highlighting image regions most influential in the classification output</span></div></div>
+      <div class="io-item"><div class="bullet"></div><div><strong>Treatment Recommendation</strong><span>Rule-based advisory output based on identified disease and severity level</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">6</div><h2>Features and Parameters</h2></div>
+  <p class="sec-intro">The table below enumerates all input features and parameters organised by category, along with their roles and estimated importance to overall model performance.</p>
+  <table class="feat-table">
+    <thead><tr><th>Category</th><th>Feature</th><th>Description</th><th>Importance</th></tr></thead>
+    <tbody>
+      <tr><td class="cat">Spectral</td><td class="name">NDVI</td><td class="desc">Normalized Difference Vegetation Index — primary vegetation health indicator</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Spectral</td><td class="name">EVI</td><td class="desc">Enhanced Vegetation Index — more accurate in high-biomass canopy regions</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Spectral</td><td class="name">Red-Edge Position</td><td class="desc">Wavelength of the chlorophyll absorption edge shift — an early stress marker</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Spectral</td><td class="name">SAVI</td><td class="desc">Soil-Adjusted Vegetation Index — reduces spectral noise from exposed soil</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Spectral</td><td class="name">PRI</td><td class="desc">Photochemical Reflectance Index — indicates light-use efficiency and photosynthetic stress</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Thermal</td><td class="name">Canopy Surface Temperature</td><td class="desc">Mean canopy temperature; diseased leaves exhibit anomalies of 0.2–1.7 °C</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Thermal</td><td class="name">Max Temperature Differential</td><td class="desc">Temperature difference between healthy and suspect zones within the same region</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">Ambient Temperature</td><td class="desc">Influences pathogen proliferation rate; critical for severity estimation</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">Relative Humidity</td><td class="desc">Fungal pathogens exhibit accelerated growth above 70% RH</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">Soil Moisture</td><td class="desc">Root-borne pathogen prevalence correlates with soil moisture levels</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">Leaf Wetness Duration</td><td class="desc">Duration of moisture retention on leaf surfaces; primary predictor of fungal infection</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">Wind Speed and Direction</td><td class="desc">Governs airborne spore dispersal; used in spread-risk heatmap computation</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">CO₂ Concentration</td><td class="desc">Affects photosynthesis rate; indirect metabolic stress indicator</td><td><span class="imp low">Low</span></td></tr>
+      <tr><td class="cat">Environment</td><td class="name">Light Intensity (PAR)</td><td class="desc">Photosynthetically Active Radiation; normalisation factor for spectral indices</td><td><span class="imp low">Low</span></td></tr>
+      <tr><td class="cat">Image</td><td class="name">Colour Histograms</td><td class="desc">Per-channel intensity distributions for capturing discolouration patterns</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Image</td><td class="name">Texture Features (GLCM)</td><td class="desc">Grey-Level Co-occurrence Matrix features for lesion surface texture characterisation</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Image</td><td class="name">Lesion Area Ratio</td><td class="desc">Proportion of leaf area exhibiting disease symptoms; directly informs severity scoring</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Spatial</td><td class="name">GPS Coordinates</td><td class="desc">Latitude and longitude per sample; required for geo-referenced heatmap generation</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Spatial</td><td class="name">Field Zone Identifier</td><td class="desc">Partition label for zone-level aggregation and reporting</td><td><span class="imp low">Low</span></td></tr>
+      <tr><td class="cat">Metadata</td><td class="name">Crop Type</td><td class="desc">Species identifier; selects disease-specific spectral thresholds and profiles</td><td><span class="imp high">High</span></td></tr>
+      <tr><td class="cat">Metadata</td><td class="name">Growth Stage</td><td class="desc">Seedling, Vegetative, or Flowering; affects expected spectral baseline values</td><td><span class="imp med">Medium</span></td></tr>
+      <tr><td class="cat">Metadata</td><td class="name">Timestamp</td><td class="desc">Enables temporal alignment of sensor streams and seasonal pattern modelling</td><td><span class="imp low">Low</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">7</div><h2>Dataset Availability</h2></div>
+  <p class="sec-intro">The following publicly available datasets have been identified and are suitable for training, validation, and benchmarking within the proposed framework.</p>
+  <div class="ds-grid">
+    <div class="ds-card"><div class="ds-source">Kaggle</div><h5>PlantVillage</h5><p>Contains 87,900 leaf images across 38 disease and healthy classes. One of the most widely referenced benchmarks in plant disease classification research.</p><div class="ds-tags"><span>38 Classes</span><span>87.9K Images</span><span>RGB</span><span>Multi-Crop</span></div></div>
+    <div class="ds-card"><div class="ds-source">ICPR 2024 Challenge</div><h5>Hyperspectral Crop Disease</h5><p>Hyperspectral imagery released for the ICPR 2024 automated crop disease diagnosis challenge. Provides multi-band spectral data relevant to sub-symptomatic detection.</p><div class="ds-tags"><span>Hyperspectral</span><span>Multi-Band</span><span>Challenge Dataset</span></div></div>
+    <div class="ds-card"><div class="ds-source">CODS-COMAD 2020</div><h5>PlantDoc</h5><p>A real-world plant disease dataset with bounding box annotations collected under unconstrained conditions. Provides a more challenging evaluation setting than laboratory-sourced datasets.</p><div class="ds-tags"><span>In-the-Wild</span><span>Bounding Boxes</span><span>27 Classes</span></div></div>
+    <div class="ds-card"><div class="ds-source">Zenodo</div><h5>CitrusFarm Multimodal</h5><p>A multimodal dataset containing both multispectral imagery and navigational sensor data. Suitable for validating the IoT-fusion component of the proposed pipeline.</p><div class="ds-tags"><span>Multispectral</span><span>Sensor Data</span><span>Multimodal</span></div></div>
+    <div class="ds-card"><div class="ds-source">DatasetNinja</div><h5>Multispectral Potato Plants</h5><p>Contains 360 multispectral RGB image patches with bounding box annotations for potato crop health assessment under field conditions.</p><div class="ds-tags"><span>Potato</span><span>Object Detection</span><span>Multispectral</span></div></div>
+    <div class="ds-card"><div class="ds-source">Kaggle</div><h5>Leaf Disease Segmentation</h5><p>Pixel-level segmented leaf disease imagery. Intended for training the lesion area ratio feature and the severity scoring regression head.</p><div class="ds-tags"><span>Segmentation</span><span>Pixel-Level</span><span>Severity</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">8</div><h2>Literature Survey Summary</h2></div>
+  <p class="sec-intro">A preliminary survey of existing work is summarised below, identifying both established foundations and the gaps addressed by this project.</p>
+  <div class="survey-cols">
+    <div class="survey-block">
+      <h4>Established Foundations</h4>
+      <ul>
+        <li>CNN-based classifiers such as ResNet and EfficientNet achieve 95–99% accuracy on RGB plant disease datasets under controlled conditions</li>
+        <li>Hyperspectral imaging has been demonstrated to detect sub-symptomatic plant stress in laboratory settings with 60–90% reported accuracy</li>
+        <li>Low-cost IoT sensor networks for environmental monitoring are well-established and commercially accessible</li>
+        <li>UAV platforms equipped with multispectral sensors are increasingly available for precision agriculture</li>
+        <li>Grad-CAM and related explainability techniques are well-documented for CNN-based image classification</li>
+      </ul>
+    </div>
+    <div class="survey-block">
+      <h4>Identified Research Gaps</h4>
+      <ul>
+        <li>Real-world field accuracy of existing systems drops to 70–85%, indicating a significant gap between laboratory and operational performance</li>
+        <li>No published system jointly learns from spectral, thermal, and IoT modalities using an adaptive fusion mechanism</li>
+        <li>Disease severity scoring and spatial spread prediction remain largely absent from published pipelines</li>
+        <li>End-to-end validation of edge-deployed inference on drone hardware is infrequently reported</li>
+        <li>Explainability is typically applied as post-hoc analysis rather than as an integrated inference-time component</li>
+        <li>Most systems are evaluated on a single crop type; multi-crop generalisation remains an open challenge</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-header"><div class="sec-num">9</div><h2>Project Roadmap</h2></div>
+  <p class="sec-intro">The project is structured into six sequential phases, each with a defined scope and deliverable.</p>
+  <div class="phases">
+    <div class="phase"><div class="phase-line"><div class="phase-dot"></div><div class="connector"></div></div><div class="phase-content"><div class="phase-tag">Phase 1</div><h4>Data Pipeline and Exploratory Analysis</h4><p>Acquisition and consolidation of the selected datasets. Exploratory data analysis including class distribution profiling, image quality assessment, and setup of the preprocessing pipeline covering resizing, normalisation, and computation of spectral indices. Definition of train, validation, and test splits.</p></div></div>
+    <div class="phase"><div class="phase-line"><div class="phase-dot"></div><div class="connector"></div></div><div class="phase-content"><div class="phase-tag">Phase 2</div><h4>Baseline Single-Modal Classifier</h4><p>Training of a ResNet-50 or EfficientNet-B4 model on RGB images to establish a performance baseline. Integration of Grad-CAM visualisation to verify interpretability. This phase produces a functional classification system for later comparison.</p></div></div>
+    <div class="phase"><div class="phase-line"><div class="phase-dot"></div><div class="connector"></div></div><div class="phase-content"><div class="phase-tag">Phase 3</div><h4>Multimodal Fusion Architecture</h4><p>Integration of spectral features and IoT environmental data into the training pipeline. Design and implementation of the CNN-Transformer backbone with the learnable cross-modal attention fusion block. Comparative evaluation against the single-modal baseline.</p></div></div>
+    <div class="phase"><div class="phase-line"><div class="phase-dot"></div><div class="connector"></div></div><div class="phase-content"><div class="phase-tag">Phase 4</div><h4>Severity Scoring and Spread-Risk Heatmap</h4><p>Training of a regression head for continuous severity estimation using segmentation-derived lesion area ratios. Construction of the spread-risk heatmap using GPS metadata along with wind and humidity parameters to compute spatial risk distribution.</p></div></div>
+    <div class="phase"><div class="phase-line"><div class="phase-dot"></div><div class="connector"></div></div><div class="phase-content"><div class="phase-tag">Phase 5</div><h4>Edge Deployment and Dashboard</h4><p>Model quantisation using TFLite or ONNX and benchmarking on Jetson Nano or equivalent edge hardware. Development of a web-based dashboard supporting image upload and returning classification results, severity scores, heatmaps, and Grad-CAM overlays.</p></div></div>
+    <div class="phase"><div class="phase-line"><div class="phase-dot"></div></div><div class="phase-content"><div class="phase-tag">Phase 6</div><h4>Evaluation, Ablation Study, and Documentation</h4><p>Comprehensive evaluation including ablation studies comparing single-modal, dual-modal, and full multimodal configurations. Benchmarking against state-of-the-art methods. Preparation of the final project report with related work, methodology, results, and discussion.</p></div></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="footer-title">CropGuard AI — Project Proposal</div>
+  <p>Multimodal Pre-Symptomatic Crop Disease Detection and Severity Forecasting</p>
+  <p style="margin-top:8px; opacity:0.6;">Sustainable Agriculture · February 2026</p>
+</footer>
+
+</body>
+</html>
